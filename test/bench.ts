@@ -1,8 +1,8 @@
 /** Timing check: full advice per tap must stay well under 15 ms. */
-import { parseCards } from '../src/cards.js';
-import { buildReport } from '../src/advisor.js';
-import { newGame } from '../src/deckState.js';
-import { clearSolverCaches } from '../src/solver.js';
+import { parseCards } from '../src/core/cards.js';
+import { buildReport } from '../src/core/advisor.js';
+import { newGame } from '../src/core/deckState.js';
+import { clearSolverCaches } from '../src/core/solver.js';
 
 const hands = [
   '7h 8h 9h jk 9s 9d jc qc kc 2d',

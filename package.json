@@ -2,25 +2,33 @@
   "name": "rummy-helper-bot",
   "version": "1.0.0",
   "private": true,
-  "description": "Telegram bot that tracks your 10-card rummy hand (3+3+4), shows the best grouping, outs and odds.",
+  "description": "Rummy hand radar: tap your cards, see the best 3+3+4 grouping, outs, odds and what to throw.",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/bot.ts",
-    "start": "node dist/bot.js",
-    "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "build:artifact": "vite build --mode artifact && node scripts/make-artifact.mjs",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test test/*.test.ts",
     "bench": "tsx test/bench.ts"
   },
-  "engines": {
-    "node": ">=20"
-  },
-  "dependencies": {
-    "grammy": "^1.48.0"
-  },
   "devDependencies": {
     "@types/node": "^22.20.7",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
     "tsx": "^4.20.6",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vite": "^5.4.11",
+    "vite-plugin-singlefile": "^2.0.3"
+  },
+  "dependencies": {
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }

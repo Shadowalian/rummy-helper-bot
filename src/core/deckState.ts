@@ -34,7 +34,6 @@ export interface GameState {
   /** Mode to return to when leaving settings. */
   prevMode?: Mode;
   history: Snapshot[];
-  panelMessageId?: number;
 }
 
 export function newGame(rules: Rules = DEFAULT_RULES): GameState {

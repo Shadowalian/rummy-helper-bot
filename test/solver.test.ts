@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CardType, JOKER, NATURAL_TYPES, cardLabel, parseCards, rankOf, suitOf } from '../src/cards.js';
-import { Rules, analyzeMeld, bestGrouping, minMissing } from '../src/solver.js';
-import { exactOuts, hitProbability, liveCounts } from '../src/probability.js';
-import { rankDiscards } from '../src/advisor.js';
+import { CardType, JOKER, NATURAL_TYPES, cardLabel, parseCards, rankOf, suitOf } from '../src/core/cards.js';
+import { Rules, analyzeMeld, bestGrouping, minMissing } from '../src/core/solver.js';
+import { exactOuts, hitProbability, liveCounts } from '../src/core/probability.js';
+import { rankDiscards } from '../src/core/advisor.js';
 
 const R1: Rules = { decks: 1, jokers: 2, jokerCap: 4 };
 const R2: Rules = { decks: 2, jokers: 2, jokerCap: 4 };

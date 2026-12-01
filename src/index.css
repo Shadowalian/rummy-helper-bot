@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Layout: one-screen card table. Status + breakdown on top, mode switch and the
+  52-card picker below (side by side on wide screens). Felt-green table, ivory
+  cards, brass marks what helps you.
+*/
+:root {
+  --felt: 226 235 229;
+  --panel: 244 248 245;
+  --raised: 255 255 255;
+  --ink: 16 36 29;
+  --muted: 84 106 97;
+  --line: 196 212 203;
+  --brass: 168 116 22;
+  --good: 18 128 80;
+  --hot: 204 72 22;
+  --card: 255 255 255;
+  --card-red: 196 30 44;
+  --card-black: 22 26 25;
+  --suit-red: 190 28 42;
+  --on-hot: 255 255 255;
+  --on-good: 255 255 255;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --felt: 10 31 25;
+    --panel: 16 44 36;
+    --raised: 22 56 46;
+    --ink: 228 240 233;
+    --muted: 138 166 154;
+    --line: 34 70 58;
+    --brass: 232 182 72;
+    --good: 76 205 145;
+    --hot: 255 128 72;
+    --card: 247 244 236;
+    --card-red: 196 30 44;
+    --card-black: 22 26 25;
+    --suit-red: 255 118 122;
+    --on-hot: 30 12 4;
+    --on-good: 6 30 20;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --felt: 10 31 25;
+  --panel: 16 44 36;
+  --raised: 22 56 46;
+  --ink: 228 240 233;
+  --muted: 138 166 154;
+  --line: 34 70 58;
+  --brass: 232 182 72;
+  --good: 76 205 145;
+  --hot: 255 128 72;
+  --card: 247 244 236;
+  --card-red: 196 30 44;
+  --card-black: 22 26 25;
+  --suit-red: 255 118 122;
+  --on-hot: 30 12 4;
+  --on-good: 6 30 20;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: rgb(var(--felt));
+  color: rgb(var(--ink));
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+}
+button {
+  touch-action: manipulation; /* no 300ms double-tap delay */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+.gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+:focus-visible {
+  outline: 2px solid rgb(var(--brass));
+  outline-offset: 2px;
+}
+@keyframes pop {
+  0% { transform: scale(0.92); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop {
+  animation: pop 140ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation: none; }
+  * { transition: none !important; }
+}

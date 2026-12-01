@@ -1,14 +1,11 @@
-/** Mock round through the same actions the buttons trigger. */
+/** Mock round through the same actions the on-screen taps trigger. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCards, cardLabel } from '../src/cards.js';
-import { buildReport } from '../src/advisor.js';
-import { addToHand, drewFromDeck, logOpponentDiscard, myDiscard, newGame, takeLastDiscard, undo } from '../src/deckState.js';
-import { renderPanel } from '../src/render.js';
-import { buildKeyboard } from '../src/keyboards.js';
+import { parseCards, cardLabel } from '../src/core/cards.js';
+import { buildReport } from '../src/core/advisor.js';
+import { addToHand, drewFromDeck, logOpponentDiscard, myDiscard, newGame, takeLastDiscard, undo } from '../src/core/deckState.js';
 
 const c = (s: string) => parseCards(s).cards[0];
-const plain = (html: string) => html.replace(/<[^>]+>/g, '');
 
 test('mock round: deal, opp discards, take, throw, draw, close', () => {
   const s = newGame({ decks: 1, jokers: 2, jokerCap: 4 });
@@ -17,7 +14,6 @@ test('mock round: deal, opp discards, take, throw, draw, close', () => {
 
   let r = buildReport(s);
   assert.equal(r.missing, 1);
-  if (process.env.SHOW) console.log(plain(renderPanel(s, r)));
 
   // Opponent throws 4♠: useless
   assert.ok(logOpponentDiscard(s, c('4s')).ok);
@@ -29,16 +25,12 @@ test('mock round: deal, opp discards, take, throw, draw, close', () => {
   r = buildReport(s);
   assert.equal(r.take?.verdict, 'take');
   assert.equal(r.take?.missingAfter, 0);
-  const kb = buildKeyboard(s, r).inline_keyboard.flat().map((b) => b.text);
-  assert.ok(kb.some((t) => t.includes('TAKE 9♣')), 'take button shown');
-  if (process.env.SHOW) console.log(plain(renderPanel(s, r)));
 
   assert.ok(takeLastDiscard(s).ok);
   assert.equal(s.mode, 'discard');
   r = buildReport(s);
   assert.equal(cardLabel(r.discard![0].card), '2♦');
   assert.equal(r.discard![0].missing, 0);
-  if (process.env.SHOW) console.log(plain(renderPanel(s, r)));
 
   // Mis-tap and undo
   assert.ok(myDiscard(s, c('7h')).ok);
@@ -49,7 +41,6 @@ test('mock round: deal, opp discards, take, throw, draw, close', () => {
   assert.equal(s.mode, 'opp');
   r = buildReport(s);
   assert.ok(r.canClose);
-  if (process.env.SHOW) console.log(plain(renderPanel(s, r)));
 });
 
 test('draw flow and impossible cards', () => {
