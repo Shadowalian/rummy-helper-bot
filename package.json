@@ -1,0 +1,26 @@
+{
+  "name": "rummy-helper-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Telegram bot that tracks your 10-card rummy hand (3+3+4), shows the best grouping, outs and odds.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/bot.ts",
+    "start": "node dist/bot.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "bench": "tsx test/bench.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "grammy": "^1.48.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
