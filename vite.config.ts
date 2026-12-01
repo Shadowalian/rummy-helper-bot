@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 // `--mode artifact` builds one self-contained HTML file with React loaded from cdnjs.
 export default defineConfig(({ mode }) => {
-  if (mode !== 'artifact') return { plugins: [react()] };
+  // Relative asset paths so the site works under any sub-path (e.g. GitHub Pages /rummy-helper-bot/).
+  if (mode !== 'artifact') return { base: './', plugins: [react()] };
   return {
     plugins: [react(), viteSingleFile()],
     resolve: {
