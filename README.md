@@ -1,5 +1,7 @@
 # Meld Radar
 
+**Live: https://shadowalian.github.io/rummy-helper-bot/**
+
 A fast web app for 10-card rummy where you close with **3 + 3 + 4**.
 You tap cards on screen, and it shows:
 
@@ -72,6 +74,6 @@ src/useGame.ts     reducer, browser storage, keyboard entry
 ```bash
 npm install
 npm run dev            # http://localhost:5173, also reachable from your phone on the same Wi-Fi
-npm run build          # static site in dist/; host it anywhere (Netlify, Vercel, GitHub Pages)
+npm run build          # static site in dist/ (pushing to main deploys it to GitHub Pages)
 npm run build:artifact # single-file page in dist-artifact/
 ```
